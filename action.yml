@@ -1,0 +1,15 @@
+name: Harborline pilot plan
+description: Writes the pilot plan of the day into the repository
+inputs:
+  key:
+    description: Key for the carrier service
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        KEY: ${{ inputs.key }}
+      run: |
+        echo "::notice title=Pilot plan::Made by Harborline, version 1.0.0, carrier key received"
+        echo "Pilot plan by Harborline" > pilots-plan.txt
